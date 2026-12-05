@@ -220,4 +220,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-
+# Test artifacts
+logs/
+screenshots/

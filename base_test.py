@@ -7,7 +7,7 @@ logger = logging.getLogger(__name__)
 class BaseTest:
 
     @pytest.fixture(autouse=True)
-    def setup(self, driver):
+    def setup(self, driver, save_screenshot):
         logger.info("Starting test setup")
         self.driver = driver
         self.login_page = LoginPage(self.driver)

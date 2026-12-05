@@ -3,6 +3,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 import pytest
+import allure
 from selenium import webdriver
 from dotenv import load_dotenv
 from utils.logger_config import configure_logger
@@ -54,6 +55,12 @@ def save_screenshot(request, driver):
 
     if driver.save_screenshot(str(screenshot_path)):
         logger.info("Screenshot saved: %s", screenshot_path)
+
+        allure.attach.file(
+            str(screenshot_path),
+            name="Screenshot on failure",
+            attachment_type=allure.attachment_type.PNG
+        )
     else:
         logger.error("Screenshot was not saved")
 

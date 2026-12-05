@@ -223,3 +223,5 @@ __marimo__/
 # Test artifacts
 logs/
 screenshots/
+allure-results/
+allure-report/
